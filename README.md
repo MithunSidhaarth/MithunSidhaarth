@@ -1,5 +1,12 @@
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+    <img src="assets/banner-dark.svg" width="100%" alt="Mithun Sidhaarth. AI/ML engineering and full-stack development" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/hero?username=mithunsidhaarth&theme=github-dark&mode=light" />
     <img src="https://www.gitskins.com/api/section/hero?username=mithunsidhaarth&theme=github-dark" alt="mithunsidhaarth hero section" />
   </picture>
