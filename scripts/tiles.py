@@ -92,10 +92,13 @@ def project_tile(name, slug, line):
     body, top = "", 0
     if data:
         w = THIRD - 14
-        top = round(w * 630 / 1200)  # the preview images are 1200 x 630
+        # The preview images are 1200 x 630 cards; show only the screenshot on their right-hand side.
+        crop_x, crop_y, crop_w, crop_h = 636, 75, 564, 400
+        top = round(w * crop_h / crop_w)
         body = (f'<clipPath id="c"><path d="M7 25 Q7 7 25 7 H{THIRD - 25:.2f} Q{THIRD - 7:.2f} 7 {THIRD - 7:.2f} 25 '
-                f'V{7 + top} H7Z"/></clipPath><image x="7" y="7" width="{w:.2f}" height="{top}" clip-path="url(#c)" '
-                f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{data}"/>')
+                f'V{7 + top} H7Z"/></clipPath><g clip-path="url(#c)"><svg x="7" y="7" width="{w:.2f}" height="{top}" '
+                f'viewBox="{crop_x} {crop_y} {crop_w} {crop_h}" preserveAspectRatio="xMidYMid slice">'
+                f'<image width="1200" height="630" href="data:image/jpeg;base64,{data}"/></svg></g>')
     lines, _ = para(26, top + 68, line, 14, DIM, THIRD - 52, 21)
     tile(slug, THIRD, top + 128, body + text(26, top + 42, name, 20, INK, 700) + lines, f"{name}: {line}")
 
