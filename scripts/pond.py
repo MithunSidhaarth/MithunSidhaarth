@@ -106,7 +106,7 @@ def text(x, y, s, size, fill, extra=""):
 
 
 def svg(w, h, label, style, body, t):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 {w + 12} {h + 12}" width="{w + 12}" height="{h + 12}" '
             f'role="img" aria-label="{escape(label)}" font-family="{FONT}">'
             f'<style>{style}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
             f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t["bg"]}" stroke="{t["edge"]}"/>'
