@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/hero?username=mithunsidhaarth&theme=github-dark&mode=light" />
-    <img src="https://www.gitskins.com/api/section/hero?username=mithunsidhaarth&theme=github-dark" alt="mithunsidhaarth hero section" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+    <img src="assets/banner-light.svg" width="100%" alt="Mithun Sidhaarth. AI/ML engineering and full-stack development" />
   </picture>
 </p>
 
@@ -19,30 +19,21 @@
 
 I'm an AI/ML engineering student at BMS College of Engineering, Bangalore (2024–2028), and a full-stack developer who builds AI-powered applications, production platforms, and client websites end to end. I work across backend systems, data pipelines, and interfaces, with a focus on shipping things that actually work in production, not just demos.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/about?username=mithunsidhaarth&theme=github-dark&mode=light" />
-    <img src="https://www.gitskins.com/api/section/about?username=mithunsidhaarth&theme=github-dark" alt="mithunsidhaarth about section" />
-  </picture>
-</p>
-
 ## Skills
 
-Python · FastAPI · React · TypeScript · PostgreSQL · SQLAlchemy · Celery + Redis · MapLibre GL · Sentinel-2 / STAC (rasterio, pystac-client) · Vite · Tailwind CSS · Applied AI/ML (Groq, LLM-driven features)
+| Area | Tools |
+| :--- | :--- |
+| **Backend** | Python · FastAPI · PostgreSQL · SQLAlchemy · Celery + Redis |
+| **Frontend** | React · TypeScript · Vite · Tailwind CSS |
+| **Geospatial** | MapLibre GL · Sentinel-2 / STAC (rasterio, pystac-client) |
+| **AI** | Applied AI/ML (Groq, LLM-driven features) |
+
+## GitHub Activity
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stack?username=mithunsidhaarth&theme=github-dark&mode=light" />
-    <img src="https://www.gitskins.com/api/section/stack?username=mithunsidhaarth&theme=github-dark" alt="mithunsidhaarth stack section" />
-  </picture>
-</p>
-
-## GitHub Stats
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stats?username=mithunsidhaarth&theme=github-dark&mode=light" />
-    <img src="https://www.gitskins.com/api/section/stats?username=mithunsidhaarth&theme=github-dark" alt="mithunsidhaarth stats section" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/pond-dark.svg" />
+    <img src="assets/pond-light.svg" width="100%" alt="Contribution graph with koi swimming across it and a cat reaching for the busiest day" />
   </picture>
 </p>
 
@@ -56,24 +47,10 @@ The full, always-current project archive and writing live on my portfolio site r
   <a href="https://mithunsidhaarth.in/#blog"><b>→ Read the Blog</b></a>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/projects?username=mithunsidhaarth&theme=github-dark&mode=light" />
-    <img src="https://www.gitskins.com/api/section/projects?username=mithunsidhaarth&theme=github-dark" alt="mithunsidhaarth projects section" />
-  </picture>
-</p>
-
 ## Connect
 
 <p align="center">
   <a href="https://mithunsidhaarth.in"><b>mithunsidhaarth.in</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/mithunsidhaarth">GitHub</a>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/social?username=mithunsidhaarth&theme=github-dark&mode=light" />
-    <img src="https://www.gitskins.com/api/section/social?username=mithunsidhaarth&theme=github-dark" alt="mithunsidhaarth social section" />
-  </picture>
 </p>
