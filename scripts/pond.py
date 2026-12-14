@@ -1,4 +1,4 @@
-"""Render the profile banner and the koi-pond contribution graph as animated SVGs.
+"""Render the koi-pond contribution graph as animated SVGs.
 
 Needs only the Python standard library.
   GITHUB_TOKEN=... python scripts/pond.py            # real data
@@ -15,18 +15,16 @@ from html import escape
 from pathlib import Path
 
 USER = os.environ.get("POND_USER", "mithunsidhaarth")
-NAME = "Mithun Sidhaarth"
-TAGLINE = "AI/ML engineering  ·  full-stack development"
 OUT = Path(__file__).resolve().parent.parent / "assets"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
 THEMES = {
     "light": dict(bg="#ffffff", edge="#d1d9e0", ink="#1f2328", dim="#59636e",
                   levels=["#ebedf0", "#aceebb", "#4ac26b", "#2da44e", "#116329"],
-                  cat="#24292f", water="#54aeff"),
+                  cat="#24292f"),
     "dark": dict(bg="#0d1117", edge="#30363d", ink="#f0f6fc", dim="#9198a1",
                  levels=["#1b222c", "#0e4429", "#006d32", "#26a641", "#39d353"],
-                 cat="#c9d1d9", water="#58a6ff"),
+                 cat="#c9d1d9"),
 }
 KOI = {"Python": "#fb8c32", "TypeScript": "#4c8fe0", "JavaScript": "#e3b81f"}
 SKIP = {"HTML", "CSS", "SCSS", "Jupyter Notebook", "Dockerfile"}
@@ -111,37 +109,6 @@ def svg(w, h, label, style, body, t):
             f'<style>{style}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
             f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t["bg"]}" stroke="{t["edge"]}"/>'
             f'{body}</svg>')
-
-
-def swimmer(color):
-    """A top-view koi facing right, centred on the origin."""
-    dark = shade(color)
-    return (f'<g class="tail"><path d="M-30 0 C-44 -4 -52 -18 -62 -16 C-54 -6 -54 6 -62 16 C-52 18 -44 4 -30 0Z" fill="{color}" opacity=".85"/></g>'
-            f'<path d="M6 -10 C-2 -26 -14 -24 -18 -22 C-10 -18 -8 -12 -6 -9Z M6 10 C-2 26 -14 24 -18 22 C-10 18 -8 12 -6 9Z" fill="{color}" opacity=".7"/>'
-            f'<path d="M34 0 C30 -14 8 -16 -10 -10 C-22 -6 -30 -2 -34 0 C-30 2 -22 6 -10 10 C8 16 30 14 34 0Z" fill="{color}"/>'
-            f'<path d="M14 -11 C6 -6 0 -2 -6 -9 C0 -13 8 -13 14 -11Z M-8 4 C-2 -2 8 2 6 12 C0 13 -6 10 -8 4Z" fill="{dark}"/>'
-            '<circle cx="24" cy="-5" r="2.2" fill="#14181f"/><circle cx="24" cy="5" r="2.2" fill="#14181f"/>')
-
-
-def banner(t, koi):
-    w, h = 880, 190
-    body = ""
-    for cx, cy, delay in ((650, 96, 0), (780, 60, -2.6), (560, 150, -4.1)):
-        body += (f'<ellipse class="ripple" style="animation-delay:{delay}s" cx="{cx}" cy="{cy}" rx="52" ry="26" '
-                 f'fill="none" stroke="{t["water"]}" stroke-width="1.5"/>')
-    for (name, color), cls in zip(koi, ("a", "b")):
-        body += f'<g class="swim {cls}">{swimmer(color)}</g>'
-    body += text(40, 92, NAME, 40, t["ink"], 'font-weight="700"')
-    body += text(40, 126, TAGLINE, 16, t["dim"])
-    style = (".swim{offset-rotate:auto;animation:go 14s linear infinite}"
-             ".a{offset-path:path('M520 95 C520 20 830 20 830 95 C830 170 520 170 520 95Z');transform:none}"
-             ".b{offset-path:path('M520 95 C520 20 830 20 830 95 C830 170 520 170 520 95Z');animation-delay:-7s;offset-distance:50%}"
-             "@keyframes go{from{offset-distance:0%}to{offset-distance:100%}}"
-             ".tail{transform-origin:-30px 0;animation:wag .9s ease-in-out infinite alternate}"
-             "@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}"
-             ".ripple{transform-box:fill-box;transform-origin:center;opacity:0;animation:rip 6s ease-out infinite}"
-             "@keyframes rip{0%{transform:scale(.2);opacity:.55}100%{transform:scale(1.3);opacity:0}}")
-    return svg(w, h, f"{NAME}. {TAGLINE}", style, body, t)
 
 
 FISH = ["##.......#####....",
@@ -266,7 +233,6 @@ def main():
     koi = koi or [("Python", KOI["Python"])]
     OUT.mkdir(exist_ok=True)
     for mode, theme in THEMES.items():
-        (OUT / f"banner-{mode}.svg").write_text(banner(theme, koi), encoding="utf-8")
         (OUT / f"pond-{mode}.svg").write_text(pond(theme, weeks, total, koi, empty), encoding="utf-8")
 
 
