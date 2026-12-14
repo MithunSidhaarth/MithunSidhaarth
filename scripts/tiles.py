@@ -2,11 +2,14 @@
 
 Edit the text below, then run:  python scripts/tiles.py
 """
+import base64
+import urllib.request
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "tiles"
+PICS = ROOT / "assets" / "projects"
 SITE = "https://mithunsidhaarth.in"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 
@@ -67,6 +70,36 @@ def tile(name, w, h, body, label, bg=BG, edge=EDGE):
     (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
 
 
+def picture(slug):
+    """The project's preview image from the portfolio. The last good copy is kept if a download fails."""
+    file = PICS / f"{slug}.jpg"
+    url = f"{SITE}/assets/og/projects-{slug}.jpg"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (profile-readme)"})
+        with urllib.request.urlopen(req, timeout=30) as res:
+            data = res.read()
+        if data[:2] != b"\xff\xd8":
+            raise ValueError("not a JPEG")
+        PICS.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(data)
+    except (OSError, ValueError) as err:
+        print(f"{slug}: {err}")
+    return base64.b64encode(file.read_bytes()).decode() if file.exists() else None
+
+
+def project_tile(name, slug, line):
+    data = picture(slug)
+    body, top = "", 0
+    if data:
+        w = THIRD - 14
+        top = round(w * 630 / 1200)  # the preview images are 1200 x 630
+        body = (f'<clipPath id="c"><path d="M7 25 Q7 7 25 7 H{THIRD - 25:.2f} Q{THIRD - 7:.2f} 7 {THIRD - 7:.2f} 25 '
+                f'V{7 + top} H7Z"/></clipPath><image x="7" y="7" width="{w:.2f}" height="{top}" clip-path="url(#c)" '
+                f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{data}"/>')
+    lines, _ = para(26, top + 68, line, 14, DIM, THIRD - 52, 21)
+    tile(slug, THIRD, top + 128, body + text(26, top + 42, name, 20, INK, 700) + lines, f"{name}: {line}")
+
+
 def cell(src, width, alt, href=None):
     img = f'<img src="{src}" width="{width}" align="top" alt="{escape(alt)}" />'
     return f'<a href="{href}">{img}</a>' if href else img
@@ -112,8 +145,7 @@ def main():
 
     grid = []
     for name, slug, line in PROJECTS:
-        body, _ = para(26, 72, line, 14, DIM, THIRD - 52, 21)
-        tile(slug, THIRD, 132, text(26, 44, name, 20, INK, 700) + body, f"{name}: {line}")
+        project_tile(name, slug, line)
         grid.append(cell(path(slug), "33.3%", f"{name}: {line}", f"{SITE}/projects/{slug}/"))
     for slug, label, href in (("all-projects", "All projects →", f"{SITE}/#projects"),
                               ("all-repos", "All repositories →",
